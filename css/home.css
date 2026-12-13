@@ -1,0 +1,93 @@
+/* ── hidden until the portal hands off ── */
+.js .is-intro .nav,
+.js .is-intro .hero > * { opacity: 0; }
+
+/* the whole site is one desk: no page scroll */
+html, body { height: 100%; }
+body { overflow: hidden; }
+
+/* ── nav ── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--pad) * 0.5) var(--pad);
+  color: var(--berry);
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.nav__logo { font-size: 28px; font-weight: 700; }
+.nav__links { display: flex; gap: clamp(8px, 1.6vw, 18px); }
+.nav__links button {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1.5px solid var(--berry);
+  box-shadow: 0 3px 0 var(--berry);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+.nav__links button:hover { background: var(--pink); transform: translateY(-2px) rotate(-2deg); box-shadow: 0 5px 0 var(--berry); }
+.nav__links button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--berry); }
+.nav__links .idx { color: var(--pink-deep); margin-right: 6px; font-size: 10px; }
+
+@media (max-width: 560px) {
+  .nav__links .idx { display: none; }
+  .nav__links { gap: 6px; }
+  .nav__links button { font-size: 10px; padding: 6px 9px; }
+  .nav__logo { font-size: 22px; }
+}
+
+/* ── hero = the desk ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--pad);
+}
+.hero__title {
+  position: relative;          /* no z-index: letters and desk objects share one stacking order */
+  font-family: var(--font-chunky);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(40px, 12.5vw, 230px);
+  line-height: 0.9;
+  letter-spacing: 0;
+  font-kerning: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+.hero__title em {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-stretch: 100%;
+  font-style: italic;
+  text-transform: none;
+  color: var(--pink-deep);
+}
+.hero__lede {
+  position: relative;
+  margin-top: 1.2em;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  pointer-events: none;
+}

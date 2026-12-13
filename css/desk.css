@@ -1,0 +1,398 @@
+/* ───────────────── the desk ───────────────── */
+.desk {
+  overflow: hidden;
+  font-size: 16px;               /* every object is sized in em, so this scales the whole desk */
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--cream);
+}
+@media (max-width: 700px) { .desk { font-size: 8.5px; } }
+
+/* dotted paper */
+.desk__mat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--berry-faint) 1.3px, transparent 1.6px);
+  background-size: 26px 26px;
+  background-position: center;
+}
+
+/* tea ring */
+.desk__stain {
+  position: absolute;
+  left: 74%;
+  top: 34%;
+  width: 9em;
+  height: 9em;
+  border-radius: 50%;
+  border: 0.45em solid rgba(231, 133, 159, 0.22);
+  box-shadow: inset 0 0 1.2em rgba(231, 133, 159, 0.14);
+  transform: rotate(-20deg) scaleX(0.94);
+  pointer-events: none;
+}
+@media (max-width: 700px) { .desk__stain { display: none; } }
+
+.desk__stage { position: absolute; inset: 0; pointer-events: none; }
+
+/* every movable thing */
+.obj, .hero__title .ch {
+  touch-action: none;
+  cursor: grab;
+  pointer-events: auto;
+  will-change: transform;
+}
+.obj {
+  position: absolute;
+  z-index: 2;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0.3em 0.35em rgba(125, 42, 77, 0.28));
+  transition: filter 0.2s;
+}
+.obj.is-held, .hero__title .ch.is-held {
+  cursor: grabbing;
+  filter: drop-shadow(0 1.2em 1.2em rgba(125, 42, 77, 0.3));
+}
+.obj[role="button"]:hover { filter: drop-shadow(0 0.5em 0.6em rgba(125, 42, 77, 0.35)) brightness(1.03); }
+.obj:focus-visible { outline: 2px dashed var(--pink-deep); outline-offset: 6px; }
+
+.hero__title .ch {
+  display: inline-block;
+  position: relative;
+  z-index: 3;
+  transition: color 0.2s;
+}
+.hero__title .ch:hover { color: var(--pink-deep); }
+.hero__title em .ch:hover { color: var(--berry); }
+
+.hand { font-family: var(--font-hand); font-weight: 500; line-height: 1.05; }
+
+.obj__tag {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% 0.5em;
+  white-space: nowrap;
+  font-size: 0.62em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--berry);
+  background: var(--paper);
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  border: 1px solid var(--berry-faint);
+}
+.obj__tag.hand { font-size: 1em; text-transform: none; letter-spacing: 0; }
+
+/* ── sticky note ── */
+.obj--sticky {
+  width: 13em;
+  padding: 1.4em 1.2em 1.3em;
+  background: var(--sage-soft);
+  color: var(--berry);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 90% 100%, 0 100%);
+}
+.obj--sticky::before {
+  content: "";
+  position: absolute;
+  top: -0.7em; left: 50%;
+  width: 5.5em; height: 1.6em;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(253, 247, 230, 0.7);
+}
+.obj--sticky p { font-size: 1.45em; }
+.obj--sticky b { font-weight: 700; }
+.sticky__small { display: block; margin-top: 0.5em; font-size: 0.78em; opacity: 0.8; }
+
+/* ── sketchpad → doodle ── */
+.obj--doodle {
+  width: 9em; height: 7.4em;
+  background: var(--paper);
+  border-radius: 0.3em;
+  border: 1px solid var(--berry-faint);
+}
+.pad-mini__rings { position: absolute; top: -0.45em; left: 0.8em; right: 0.8em; display: flex; justify-content: space-between; }
+.pad-mini__rings i { width: 0.5em; height: 1em; border-radius: 0.3em; border: 0.15em solid var(--berry); background: var(--cream); }
+.pad-mini__art { position: absolute; inset: 1em 1.4em 0.8em; }
+.pad-mini__art path { fill: none; stroke: var(--pink-deep); stroke-width: 3; stroke-linecap: round; }
+
+/* ── paperclip ── */
+.obj--paperclip { width: 2.4em; }
+.obj--paperclip svg { display: block; width: 100%; overflow: visible; }
+.obj--paperclip path { fill: none; stroke: var(--sage); stroke-width: 3.2; stroke-linecap: round; }
+
+/* ── laptop → work ── */
+.obj--laptop { width: 13em; }
+.laptop-mini__screen {
+  position: relative;
+  height: 8em;
+  margin: 0 0.9em;
+  background: var(--cream);
+  border: 0.55em solid var(--pink);
+  border-radius: 0.6em 0.6em 0.2em 0.2em;
+  box-shadow: inset 0 0 0 0.12em var(--pink-deep);
+  display: grid;
+  grid-template-columns: repeat(3, 1.8em);
+  gap: 0.6em;
+  padding: 0.8em;
+  align-content: start;
+}
+.laptop-mini__screen i {
+  width: 1.8em; height: 1.35em;
+  background: var(--pink-deep);
+  border-radius: 0.15em;
+  position: relative;
+}
+.laptop-mini__screen i::before {
+  content: ""; position: absolute; left: 0; top: -0.3em; width: 0.8em; height: 0.4em;
+  background: var(--pink-deep); border-radius: 0.15em 0.15em 0 0;
+}
+.laptop-mini__screen .hand { position: absolute; right: 0.6em; bottom: 0.2em; font-size: 1.5em; color: var(--berry); }
+.laptop-mini__base {
+  height: 1.3em;
+  background: var(--pink);
+  border-radius: 0 0 0.9em 0.9em;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 0.25em 0 rgba(255, 255, 255, 0.35);
+}
+
+/* ── scrapbook → about ── */
+.obj--scrapbook { width: 11.5em; height: 13.5em; }
+.scrap__cover {
+  position: absolute; inset: 0 0 0 1em;
+  background: var(--pink);
+  border-radius: 0.4em 0.8em 0.8em 0.4em;
+  border: 0.15em dashed rgba(255, 255, 255, 0.6);
+  outline: 0.3em solid var(--pink);
+  padding: 1.3em 1em;
+  text-align: center;
+  color: var(--berry);
+}
+.scrap__cover b { display: block; font-size: 2.1em; letter-spacing: 0.02em; rotate: -6deg; }
+.scrap__name { display: block; font-size: 1.15em; rotate: -6deg; color: var(--berry-soft); }
+.scrap__star { position: absolute; left: 1em; top: 0.4em; font-size: 1.8em; color: var(--cream); -webkit-text-stroke: 1px var(--berry); }
+.scrap__face {
+  width: 4.6em; height: 4.6em;
+  margin: 0.5em auto 0;
+}
+.scrap__face svg { width: 100%; height: 100%; display: block; }
+:is(.scrap__face, .berry-mini) .f-white { fill: #fff; stroke: var(--berry); stroke-width: 1.4; }
+:is(.scrap__face, .berry-mini) .f-pupil { fill: #17121c; }
+:is(.scrap__face, .berry-mini) .f-bag { fill: #3a2a3f; opacity: 0.25; }
+:is(.scrap__face, .berry-mini) .f-tear { fill: none; stroke: #17121c; stroke-width: 1.8; stroke-linecap: round; }
+:is(.scrap__face, .berry-mini) .f-line { fill: none; stroke: var(--berry); stroke-width: 2.2; stroke-linecap: round; }
+:is(.scrap__face, .berry-mini) .f-thin { stroke-width: 1.6; }
+:is(.scrap__face, .berry-mini) .f-skin { fill: #f2ece8; stroke: var(--berry); stroke-width: 1.6; }
+:is(.scrap__face, .berry-mini) .f-hair { fill: var(--hair); }
+:is(.scrap__face, .berry-mini) .f-blush { fill: var(--pink); }
+:is(.scrap__face, .berry-mini) .f-flower { fill: var(--pink); stroke: var(--berry); stroke-width: 1.2; }
+:is(.scrap__face, .berry-mini) .f-mouth { fill: var(--berry-deep); stroke: var(--berry); stroke-width: 1.2; }
+:is(.scrap__face, .berry-mini) .f-teeth { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; }
+:is(.scrap__face, .berry-mini) g { transition: transform 0.15s linear; }
+.scrap__rings { position: absolute; left: 0.2em; top: 1em; bottom: 1em; display: flex; flex-direction: column; justify-content: space-between; z-index: 1; }
+.scrap__rings i { width: 1.6em; height: 0.55em; border-radius: 1em; border: 0.15em solid var(--berry); background: var(--cream); }
+.scrap__tabs { position: absolute; right: -0.9em; top: 2em; display: flex; flex-direction: column; gap: 0.5em; }
+.scrap__tabs i { width: 1.1em; height: 1.8em; border-radius: 0 0.3em 0.3em 0; }
+.scrap__tabs i:nth-child(1) { background: var(--cream); }
+.scrap__tabs i:nth-child(2) { background: var(--paper); }
+.scrap__tabs i:nth-child(3) { background: var(--pink-deep); }
+
+/* ── bouncy ball ── */
+.obj--ball {
+  width: 4.2em; height: 4.2em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #eaf2de, var(--sage) 55%, var(--sage-deep));
+}
+.ball__shine { position: absolute; left: 22%; top: 16%; width: 26%; height: 18%; border-radius: 50%; background: rgba(255, 255, 255, 0.7); rotate: -30deg; }
+.ball__label {
+  position: absolute; left: 50%; top: 100%;
+  translate: -50% 0.4em;
+  font-size: 0.6em; letter-spacing: 0.14em; color: var(--berry-dim);
+  white-space: nowrap;
+}
+
+/* ── rotary phone → contact ── */
+.obj--phone { width: 12em; }
+.phone-mini__handset {
+  height: 2.2em;
+  margin: 0 0.4em -0.6em;
+  background: var(--pink-deep);
+  border-radius: 1.2em 1.2em 0.5em 0.5em;
+  position: relative;
+  z-index: 1;
+}
+.phone-mini__body {
+  height: 8em;
+  background: var(--pink);
+  border-radius: 2.4em 2.4em 0.8em 0.8em;
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  display: grid; place-items: center;
+}
+.phone-mini__dial {
+  position: relative;
+  width: 6em; height: 6em;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 0.2em solid var(--berry);
+}
+.phone-mini__dial i {
+  position: absolute; left: 50%; top: 50%;
+  width: 1em; height: 1em; margin: -0.5em;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 0.12em solid var(--berry);
+}
+.phone-mini__dial i:nth-child(1) { transform: rotate(40deg) translateY(-2.2em); }
+.phone-mini__dial i:nth-child(2) { transform: rotate(80deg) translateY(-2.2em); }
+.phone-mini__dial i:nth-child(3) { transform: rotate(120deg) translateY(-2.2em); }
+.phone-mini__dial i:nth-child(4) { transform: rotate(160deg) translateY(-2.2em); }
+.phone-mini__dial i:nth-child(5) { transform: rotate(200deg) translateY(-2.2em); }
+.phone-mini__dial i:nth-child(6) { transform: rotate(240deg) translateY(-2.2em); }
+.phone-mini__dial i:nth-child(7) { transform: rotate(280deg) translateY(-2.2em); }
+.phone-mini__dial i:nth-child(8) { transform: rotate(320deg) translateY(-2.2em); }
+.phone-mini__dial b { position: absolute; inset: 2em; border-radius: 50%; background: var(--pink-deep); }
+
+
+/* ── airplane window → lab ── */
+.obj--window {
+  width: 8.5em; height: 11.5em;
+  background: var(--paper);
+  border-radius: 4.2em;
+  padding: 1em;
+  box-shadow: inset 0 0 0 0.15em var(--berry-faint), inset 0 -0.6em 1em rgba(125, 42, 77, 0.08);
+}
+.win-mini__glass {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 3.3em;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 0.3em #ece3cc;
+}
+.win-mini__sky { position: absolute; inset: 0; background: linear-gradient(#f9d9a7, var(--pink)); }
+.win-mini__hill { position: absolute; left: -20%; right: -20%; bottom: -30%; height: 65%; border-radius: 50% 50% 0 0; background: #9db37a; box-shadow: 1.6em -0.6em 0 -0.6em #6f8f5a; }
+.win-mini__cloud { position: absolute; top: 34%; left: -30%; width: 3em; height: 1em; border-radius: 1em; background: #fff; opacity: 0.85; animation: drift 9s linear infinite; }
+.win-mini__blind { position: absolute; left: 0; right: 0; top: 0; height: 32%; background: #efe6cf; border-bottom: 0.2em solid #ddd0b0; }
+@keyframes drift { to { left: 120%; } }
+
+/* ── a pinned visitor doodle ── */
+.obj--pinned {
+  width: 9em;
+  padding: 0.5em 0.5em 1.8em;
+  background: #fff;
+}
+.obj--pinned img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper); pointer-events: none; }
+.obj--pinned .hand { position: absolute; left: 0.6em; bottom: 0.3em; font-size: 1.2em; color: var(--berry); }
+.obj--pinned::before {
+  content: ""; position: absolute; top: -0.6em; left: 50%; translate: -50% 0; rotate: 3deg;
+  width: 4em; height: 1.3em; background: rgba(245, 185, 200, 0.75);
+}
+
+/* ── bits of UI on the desk ── */
+.desk__hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--pad) * 0.6);
+  translate: -50% 0;
+  z-index: 1;
+  font-size: clamp(16px, 1.5vw, 22px);
+  color: var(--berry-soft);
+  rotate: -1deg;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.desk__tools {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+}
+.tool {
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--berry);
+  color: var(--berry);
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--berry);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+}
+.tool:hover { background: var(--pink); transform: translateY(-2px) rotate(-2deg); box-shadow: 0 5px 0 var(--berry); }
+.tool:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--berry); }
+.tool--solid { background: var(--pink-deep); color: var(--paper); }
+
+@media (max-width: 700px) {
+  .desk__tools { left: 50%; translate: -50% 0; bottom: calc(var(--pad) * 2.4); }
+  .desk__hint { bottom: calc(var(--pad) * 0.8); white-space: normal; width: 80%; text-align: center; }
+}
+
+/* ── berry: a model still in training ── */
+.obj--berry { width: 8em; }
+.berry-mini { width: 8em; height: 8em; filter: drop-shadow(0 0.25em 0 rgba(125, 42, 77, 0.18)); }
+.berry-mini svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.berry-tag {
+  position: absolute; left: 50%; top: 100%;
+  translate: -50% 0.1em;
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--berry-faint);
+  font-size: 0.62em; letter-spacing: 0.08em; color: var(--berry);
+  white-space: nowrap;
+}
+.obj--berry.is-asleep .f-white { transform: scaleY(0.12); transform-box: fill-box; transform-origin: center; }
+.obj--berry.is-asleep [data-look] { opacity: 0; }
+.obj--berry:not(.is-asleep) .berry-mini { animation: berry-bob 2.6s ease-in-out infinite; }
+@keyframes berry-bob { 50% { translate: 0 -0.25em; } }
+/* every so often she glitches */
+.obj--berry .berry-mini svg { animation: berry-glitch 7s steps(1) infinite; }
+@keyframes berry-glitch {
+  0%, 93%, 100% { translate: 0 0; filter: none; }
+  94% { translate: -3px 1px; filter: drop-shadow(3px 0 0 rgba(231, 133, 159, 0.9)) drop-shadow(-3px 0 0 rgba(157, 184, 133, 0.9)); }
+  96% { translate: 3px -1px; filter: drop-shadow(-3px 0 0 rgba(231, 133, 159, 0.9)) drop-shadow(3px 0 0 rgba(157, 184, 133, 0.9)); }
+  98% { translate: 0 0; rotate: 6deg; }
+}
+
+.berry-say {
+  position: absolute;
+  z-index: 60;
+  max-width: 15em;
+  padding: 0.45em 0.9em 0.5em;
+  background: var(--paper);
+  border: 1.5px solid var(--berry);
+  border-radius: 1em;
+  box-shadow: 0 3px 0 var(--berry);
+  color: var(--berry);
+  font-size: 1.25em;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.berry-box {
+  position: absolute;
+  z-index: 55;
+  border: 1.5px dashed var(--pink-deep);
+  border-radius: 0.4em;
+  pointer-events: none;
+  opacity: 0;
+}
+.berry-box span {
+  position: absolute; left: -1.5px; bottom: 100%;
+  padding: 0.2em 0.5em;
+  background: var(--pink-deep);
+  color: var(--paper);
+  font-size: 0.66em; letter-spacing: 0.04em;
+  white-space: pre;
+  border-radius: 0.3em 0.3em 0.3em 0;
+}
+.obj--berry.is-glitching .berry-mini svg { animation: berry-glitch-now 0.1s steps(2) 4; }
+@keyframes berry-glitch-now {
+  0%   { translate: -4px 1px; filter: drop-shadow(4px 0 0 rgba(231, 133, 159, 0.9)) drop-shadow(-4px 0 0 rgba(157, 184, 133, 0.9)); }
+  100% { translate: 4px -2px; filter: drop-shadow(-4px 0 0 rgba(231, 133, 159, 0.9)) drop-shadow(4px 0 0 rgba(157, 184, 133, 0.9)); }
+}
