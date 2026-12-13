@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# screen recordings and other large local media
+*.mov
+*.mp4
+
+# editor / tool folders
+.vscode/
+.idea/
+.claude/
