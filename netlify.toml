@@ -1,0 +1,27 @@
+# Netlify settings for Aakriti ko Kriti.
+# Plain HTML/CSS/JS: there is nothing to build, the repo root is the site.
+
+[build]
+  publish = "."
+  command = ""
+
+# Small security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Icons and preview image rarely change: let browsers keep them for a week
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Any unknown path goes back to the desk
+[[redirects]]
+  from = "/*"
+  to = "/"
+  status = 302
