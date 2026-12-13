@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aakriti ko Kriti</title>
+  <meta name="description" content="Aakriti — AI/ML engineer. A portfolio, and a small strange world.">
+  <meta name="theme-color" content="#fbf1e4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/desk.css">
+  <link rel="stylesheet" href="css/panels.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="is-intro">
+
+  <!-- ───────────── INTRO: the portal ───────────── -->
+  <div id="intro" class="intro">
+    <svg id="stage" class="intro__stage" viewBox="100 0 800 1040"
+         preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <canvas id="void" class="intro__void" aria-hidden="true"></canvas>
+
+    <div class="intro__hud mono" aria-hidden="true">
+      <span class="hud hud--tl">aakriti ko kriti <span class="hud__dim">/ v.01</span></span>
+      <span class="hud hud--tr" id="hud-time">t = 00.00 · —</span>
+    </div>
+
+    <p id="caption" class="intro__caption mono" aria-hidden="true"></p>
+
+    <!-- the gesture: press & hold (mouse, finger or space bar) to wake her -->
+    <div id="hold" class="intro__hold" aria-hidden="true">
+      <svg class="hold__ring" viewBox="0 0 48 48">
+        <circle class="hold__track" cx="24" cy="24" r="20"/>
+        <circle class="hold__fill" cx="24" cy="24" r="20" pathLength="1"/>
+        <text x="24" y="30">♡</text>
+      </svg>
+      <span class="hold__label hand">press &amp; hold to wake titi</span>
+    </div>
+    <p id="subtitle" class="intro__subtitle mono">AI/ML engineer · building strange, intelligent things</p>
+
+    <button id="skip" class="intro__skip mono" type="button">skip intro <span aria-hidden="true">→</span></button>
+  </div>
+
+  <!-- ───────────── SITE: the actual portfolio ───────────── -->
+  <div id="site" class="site">
+    <header class="nav" id="nav">
+      <span class="nav__logo hand">aakriti.</span>
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="nav-links"></ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero desk" id="top" aria-label="Aakriti's desk">
+        <div class="desk__mat" aria-hidden="true"></div>
+        <div class="desk__stain" aria-hidden="true"></div>
+        <h1 class="hero__title" id="hero-title" aria-label="Aakriti ko Kriti">
+          <span data-particle>Aakriti</span> <em data-particle class="accent">ko</em> <span data-particle>Kriti</span>
+        </h1>
+        <p class="hero__lede">AI/ML engineer · building strange, intelligent things</p>
+        <div class="desk__stage"></div>
+
+        <p class="desk__hint hand" aria-hidden="true">psst… drag, throw, tap. everything here is real.</p>
+        <div class="desk__tools">
+          <button type="button" class="tool mono" id="tidy">tidy up</button>
+          <button type="button" class="tool mono" id="shake">shake the desk</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
