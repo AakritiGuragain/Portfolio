@@ -1,0 +1,214 @@
+/* Without JS the intro never shows; the site is simply there. */
+.intro { display: none; }
+
+.js .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.intro.is-released { pointer-events: none; }
+
+.intro__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.intro__void {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* ── HUD ── */
+.intro__hud .hud, .intro__caption, .intro__subtitle, .intro__skip { transition: color 0.6s; }
+.intro__hud .hud {
+  position: absolute;
+  top: var(--pad);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+}
+.hud--tl { left: var(--pad); }
+.hud--tr { right: var(--pad); font-variant-numeric: tabular-nums; }
+.hud__dim { opacity: 0.5; }
+
+/* ── machine voice ── */
+.intro__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--pad) + 92px);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-dim);
+  min-height: 1.5em;
+}
+
+.intro__subtitle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 60%;
+  text-align: center;
+  font-size: clamp(10px, 1.1vw, 13px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  opacity: 0;
+  transform: translateY(10px);
+  padding: 0 var(--pad);
+}
+
+.intro__skip {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  padding: 8px 0;
+  transition: color 0.3s;
+}
+.intro__skip:hover { color: var(--accent); }
+
+/* ── the gesture ── */
+.intro__hold {
+  position: absolute;
+  left: 50%;
+  bottom: var(--pad);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1.5px solid var(--berry);
+  box-shadow: 0 4px 0 var(--berry);
+  color: var(--berry);
+  opacity: 0;
+  pointer-events: none;
+  transition: box-shadow 0.15s, scale 0.15s;
+}
+.intro__hold.is-holding { scale: 0.96; box-shadow: 0 1px 0 var(--berry); }
+.hold__ring { width: 46px; height: 46px; rotate: -90deg; overflow: visible; }
+.hold__track { fill: var(--cream); stroke: var(--pink); stroke-width: 4; }
+.hold__fill {
+  fill: none;
+  stroke: var(--pink-deep);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.hold__ring text {
+  rotate: 90deg;
+  transform-origin: 24px 24px;
+  text-anchor: middle;
+  font-size: 18px;
+  fill: var(--pink-deep);
+}
+.intro__hold.is-holding .hold__ring text { animation: thump 0.35s ease-in-out infinite; }
+@keyframes thump { 50% { font-size: 22px; } }
+.hold__label { font-size: 24px; font-weight: 700; white-space: nowrap; }
+
+/* ── the character ── */
+.ink path, .ink ellipse, .ink circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.ink .w-lid   { stroke-width: 2.6px; }
+.ink .w-thin  { stroke-width: 2px; }
+.ink .leaf    { fill: var(--sage); stroke-width: 2px; }
+
+.skin { fill: #f2ece8; }
+.blush, .freckles, .eye__lashes { display: none; }     /* nothing cute left */
+.bags path { fill: #3a2a3f; opacity: 0.16; }
+.tear { fill: none; stroke: #17121c; stroke-width: 7px; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.tear__drop { fill: #17121c; opacity: 0; }
+.iris__link { stroke-opacity: 0.18 !important; }
+/* when she wakes, the edges of the world go dark */
+.intro::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 22vmax 4vmax rgba(23, 18, 28, 0.62);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.intro.is-dark::after { opacity: 1; }
+.hair { fill: url(#hair); }
+.hair__shine { fill: none; stroke: #f7cbd8; stroke-width: 9px; stroke-linecap: round; opacity: 0.6; }
+.hair__shine--small { stroke-width: 6px; opacity: 0.45; }
+.bud { fill: var(--pink-deep); stroke: var(--berry); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.flower-eye__pupil { animation: flower-look 3.2s steps(1) infinite; }
+@keyframes flower-look {          /* the flower looks around on its own. it is not supposed to. */
+  0%   { translate: 0 0; }
+  25%  { translate: -3px 1px; }
+  50%  { translate: 3px -1px; }
+  75%  { translate: 0 2px; }
+}
+.sneeze__bit { stroke: var(--berry); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.achoo { font-family: var(--font-hand); font-weight: 700; font-size: 76px; fill: var(--pink-deep); stroke: var(--berry); stroke-width: 1.5px; paint-order: stroke; }
+.teeth { fill: #fff; stroke: var(--berry); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#stage.is-glitch { animation: glitch 0.09s steps(2) infinite; }
+@keyframes glitch {
+  0%   { translate: -7px 2px;  filter: drop-shadow(5px 0 0 rgba(231, 133, 159, 0.85)) drop-shadow(-5px 0 0 rgba(157, 184, 133, 0.85)); clip-path: inset(0 0 42% 0); }
+  50%  { translate: 6px -3px;  filter: drop-shadow(-6px 0 0 rgba(231, 133, 159, 0.85)) drop-shadow(6px 0 0 rgba(157, 184, 133, 0.85)); clip-path: inset(30% 0 0 0); }
+  100% { translate: 0 0; filter: none; clip-path: none; }
+}
+.petal { fill: var(--pink); stroke: var(--berry); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+
+.blush { opacity: 0.45; }
+.blush .hatch { fill: none; stroke: var(--pink-deep); stroke-width: 2.4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.freckles circle { fill: var(--pink-deep); opacity: 0.7; }
+
+.iris__link { stroke: var(--paper); stroke-opacity: 0.3; stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+
+.zzz text {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 46px;
+  fill: var(--pink-deep);
+  animation: zzz 2.4s ease-in-out var(--d) infinite both;
+}
+@keyframes zzz {
+  0%   { opacity: 0; translate: 0 10px; }
+  30%  { opacity: 1; }
+  100% { opacity: 0; translate: 14px -26px; }
+}
+
+.sparkle { fill: var(--pink); stroke: var(--berry); stroke-width: 1.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 0; }
+
+.bubble path { fill: var(--paper); stroke: var(--berry); stroke-width: 2.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.bubble text { font-family: var(--font-hand); font-weight: 700; font-size: 34px; fill: var(--berry); text-anchor: middle; }
+
+.box path { fill: none; stroke: var(--accent); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.box text { fill: var(--accent); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; }
+
+@media (max-width: 560px) {
+  .intro__hud .hud--tr { top: auto; bottom: calc(var(--pad) + 70px); left: var(--pad); right: auto; }
+  .intro__hud .hud { font-size: 10px; }
+  .hold__label { font-size: 20px; }
+  .intro__skip { top: calc(var(--pad) - 8px); bottom: auto; }
+}
